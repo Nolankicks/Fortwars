@@ -314,7 +314,9 @@ public sealed partial class GameSystem : Component
 			{
 				Log.Info( $"Map {selectedMap.ResourceName} won the vote" );
 
-				Scene.Load( selectedMap.Scene );
+				var sceneLoadingOptions = new SceneLoadingOptions();
+				sceneLoadingOptions.SetScene( selectedMap.Scene );
+				Game.ChangeScene( sceneLoadingOptions );
 			}
 		}
 	}

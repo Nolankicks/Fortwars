@@ -140,7 +140,9 @@ public sealed class MapLoadingSystem : GameObjectSystem<MapLoadingSystem>, IScen
 
 		GameSystem.SavedGameMode = CurrentGamemode;
 
-		Game.ActiveScene.Load( CurrentMap.Scene );
+		var sceneLoadingOptions = new SceneLoadingOptions();
+		sceneLoadingOptions.SetScene( CurrentMap.Scene );
+		Game.ChangeScene( sceneLoadingOptions );
 	}
 
 	public void LoadAdditiveScene( SceneFile mainScene, SceneFile additiveScene )
@@ -148,13 +150,14 @@ public sealed class MapLoadingSystem : GameObjectSystem<MapLoadingSystem>, IScen
 		if ( Scene.IsEditor )
 			return;
 
-		Scene.Load( mainScene );
+		var mainSceneOptions = new SceneLoadingOptions();
+		mainSceneOptions.SetScene( mainScene );
+		Game.ChangeScene( mainSceneOptions );
 
-		var slo = new SceneLoadOptions();
-		slo.IsAdditive = true;
-		slo.SetScene( additiveScene );
-		
-		Scene.Load( slo );
+		var additiveSceneOptions = new SceneLoadingOptions();
+		additiveSceneOptions.IsAdditive = true;
+		additiveSceneOptions.SetScene( additiveScene );
+		Game.ChangeScene( additiveSceneOptions );
 	}
 }
 
